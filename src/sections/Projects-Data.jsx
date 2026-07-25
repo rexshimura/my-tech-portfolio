@@ -7,19 +7,19 @@ export const projectsData = [
     id: 601,
     title: "Ensemble: Real-Time Video Collaboration & Freelance Marketplace",
     category: "Integrated AI",
-    thumbnail: "/images/projects/ensemble/card.png",
+    thumbnail: "/images/projects/ensemble/ensemble_7.png",
     desc: "A structure-first, real-time video collaboration workspace and freelance marketplace platform with integrated AI review workflows.",
     tags: ["Ongoing", "Real-Time", "Video-Collaboration", "Marketplace", "AI"],
     github_link: "", 
     demo_link: "",
     demo_type: "",
     supporting_images: [
-      "/images/projects/ensemble/feed.png",
-      "/images/projects/ensemble/marketplace.png",
-      "/images/projects/ensemble/editing.png",
-      "/images/projects/ensemble/inbox.png",
-      "/images/projects/ensemble/profile.png",
-      "/images/projects/ensemble/forums.png"
+      "/images/projects/ensemble/ensemble_1.png",
+      "/images/projects/ensemble/ensemble_2.png",
+      "/images/projects/ensemble/ensemble_3.png",
+      "/images/projects/ensemble/ensemble_4.png",
+      "/images/projects/ensemble/ensemble_5.png",
+      "/images/projects/ensemble/ensemble_6.png"
     ]
   },
 
