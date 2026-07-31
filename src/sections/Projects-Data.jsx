@@ -213,6 +213,46 @@ export const projectsData = [
     ]
   },
 
+  // --- TOOLS ---
+  {
+    id: 801,
+    title: "SoundLab",
+    category: "Tools",
+    thumbnail: "/images/projects/soundlab/soundlab_1.png",
+    desc: "An interactive web application for audio processing, sound design, and experimental media playback.",
+    tags: ["Audio", "Webapp", "Sound", "Tool"],
+    github_link: "https://github.com/rexshimura/project-soundlab",
+    demo_link: "https://project-soundlab.vercel.app/",
+    demo_type: "demo",
+    supporting_images: [
+      "/images/projects/soundlab/soundlab_2.png",
+      "/images/projects/soundlab/soundlab_3.png",
+      "/images/projects/soundlab/soundlab_4.png",
+      "/images/projects/soundlab/soundlab_5.png",
+      "/images/projects/soundlab/soundlab_6.png",
+      "/images/projects/soundlab/soundlab_7.png"
+    ]
+  },
+  {
+    id: 802,
+    title: "Ascii Cam",
+    category: "Tools",
+    thumbnail: "/images/projects/asciicam/asciicam_1.png",
+    desc: "A live retro webcam app that converts your camera feed into customizable text art and lets you save framed PNG snapshots.",
+    tags: ["ASCII", "Webcam", "Tool", "Retro", "Canvas"],
+    github_link: "https://github.com/rexshimura/ascii_cam",
+    demo_link: "https://rexshimura-ascii-cam.vercel.app/",
+    demo_type: "demo",
+    supporting_images: [
+      "/images/projects/asciicam/asciicam_2.png",
+      "/images/projects/asciicam/asciicam_3.png",
+      "/images/projects/asciicam/asciicam_4.png",
+      "/images/projects/asciicam/asciicam_5.png",
+      "/images/projects/asciicam/asciicam_6.png",
+      "/images/projects/asciicam/asciicam_7.png"
+    ]
+  },
+
   // ==========================================
   // SIDE PROJECTS
   // ==========================================

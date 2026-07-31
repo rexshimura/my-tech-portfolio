@@ -11,6 +11,7 @@ const CATEGORIES = [
   { id: 'Extensions', label: 'Extensions', icon: <img src="/3d/015.png" alt="Extensions" className="w-5 h-5 object-contain drop-shadow-sm" /> },
   { id: 'IoT', label: 'IoT', icon: <img src="/3d/016.png" alt="IoT" className="w-5 h-5 object-contain drop-shadow-sm" /> },
   { id: 'Games', label: 'Games', icon: <img src="/3d/017.png" alt="Games" className="w-5 h-5 object-contain drop-shadow-sm" /> },
+  { id: 'Tools', label: 'Tools', icon: <img src="/3d/018.png" alt="Tools" className="w-5 h-5 object-contain drop-shadow-sm" /> },
 ];
 
 export default function ProjectOptionsSection({ activeCategory, onSelectCategory }) {

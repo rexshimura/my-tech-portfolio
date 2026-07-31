@@ -37,6 +37,7 @@ export default function ProjectsSection({ activeCategory = 'Websites' }) {
       case 'Extensions':    return <img src="/3d/015.png" alt="Extensions" className={baseClass} />;
       case 'IoT':           return <img src="/3d/016.png" alt="IoT" className={baseClass} />;
       case 'Games':         return <img src="/3d/017.png" alt="Games" className={baseClass} />;
+      case 'Tools':         return <img src="/3d/018.png" alt="Tools" className={baseClass} />;
       default:              return <img src="/3d/011.png" alt="Default" className={baseClass} />;
     }
   };
