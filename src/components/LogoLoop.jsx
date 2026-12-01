@@ -211,12 +211,14 @@ const useAnimationLoop = (
           timestamp;
       }
 
-      const deltaTime =
+      const deltaTime = Math.min(
+        0.05,
         Math.max(
           0,
           timestamp -
             lastTimestampRef.current
-        ) / 1000;
+        ) / 1000
+      );
 
       lastTimestampRef.current =
         timestamp;
@@ -953,13 +955,28 @@ export const LogoLoop = memo(
       );
 
 
+    const maskGradient = fadeOut
+      ? isVertical
+        ? 'linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)'
+        : 'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)'
+      : undefined;
+
     return (
       <div
         ref={containerRef}
 
         className={rootClasses}
 
-        style={containerStyle}
+        style={{
+          ...containerStyle,
+          contain: 'layout style',
+          ...(maskGradient
+            ? {
+                maskImage: maskGradient,
+                WebkitMaskImage: maskGradient
+              }
+            : {})
+        }}
 
         role="region"
 
@@ -973,66 +990,6 @@ export const LogoLoop = memo(
           handleMouseLeave
         }
       >
-
-        {/* FADE OUT */}
-
-        {fadeOut && (
-          <>
-            {isVertical ? (
-              <>
-                <div
-                  aria-hidden
-
-                  className={cx(
-                    'pointer-events-none absolute inset-x-0 top-0 z-10',
-
-                    'h-[clamp(24px,8%,120px)]',
-
-                    'bg-[linear-gradient(to_bottom,var(--logoloop-fadeColor,var(--logoloop-fadeColorAuto))_0%,rgba(0,0,0,0)_100%)]'
-                  )}
-                />
-
-                <div
-                  aria-hidden
-
-                  className={cx(
-                    'pointer-events-none absolute inset-x-0 bottom-0 z-10',
-
-                    'h-[clamp(24px,8%,120px)]',
-
-                    'bg-[linear-gradient(to_top,var(--logoloop-fadeColor,var(--logoloop-fadeColorAuto))_0%,rgba(0,0,0,0)_100%)]'
-                  )}
-                />
-              </>
-            ) : (
-              <>
-                <div
-                  aria-hidden
-
-                  className={cx(
-                    'pointer-events-none absolute inset-y-0 left-0 z-10',
-
-                    'w-[clamp(24px,8%,120px)]',
-
-                    'bg-[linear-gradient(to_right,var(--logoloop-fadeColor,var(--logoloop-fadeColorAuto))_0%,rgba(0,0,0,0)_100%)]'
-                  )}
-                />
-
-                <div
-                  aria-hidden
-
-                  className={cx(
-                    'pointer-events-none absolute inset-y-0 right-0 z-10',
-
-                    'w-[clamp(24px,8%,120px)]',
-
-                    'bg-[linear-gradient(to_left,var(--logoloop-fadeColor,var(--logoloop-fadeColorAuto))_0%,rgba(0,0,0,0)_100%)]'
-                  )}
-                />
-              </>
-            )}
-          </>
-        )}
 
 
         {/* TRACK */}

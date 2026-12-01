@@ -5,8 +5,8 @@ export default function Loader({ onComplete }) {
   const [isExiting, setIsExiting] = useState(false);
 
   // Detect the saved theme immediately during the first render
-  const isDarkMode =
-    localStorage.getItem('theme') === 'dark';
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  const isDarkMode = savedTheme === 'dark';
 
   // Light mode sequences
   const lightSequences = useMemo(() => [
@@ -60,7 +60,7 @@ export default function Loader({ onComplete }) {
     <div
       className={`
         fixed inset-0 z-[999]
-        flex flex-col items-center justify-center
+        flex flex-col items-start justify-end p-6 sm:p-10
         pointer-events-none
         transition-all duration-700
         ease-[cubic-bezier(0.76,0,0.24,1)]
@@ -75,12 +75,30 @@ export default function Loader({ onComplete }) {
       `}
     >
 
+      {/* GRADIENT PATTERN ON EMPTY RIGHT AREA */}
+      <div
+        aria-hidden="true"
+        className={`
+          absolute inset-0 pointer-events-none
+          transition-opacity duration-700
+          ${isExiting ? 'opacity-0' : 'opacity-100'}
+        `}
+        style={{
+          backgroundImage: isDarkMode
+            ? 'radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px), linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px)'
+            : 'radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px), linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px)',
+          backgroundSize: '24px 24px, 48px 48px, 48px 48px',
+          maskImage: 'linear-gradient(110deg, transparent 22%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 1) 100%)',
+          WebkitMaskImage: 'linear-gradient(110deg, transparent 22%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 1) 100%)'
+        }}
+      />
+
       <div
         className={`
-          flex flex-col
+          relative z-10
+          flex flex-row
           items-center
-          justify-center
-          gap-6
+          gap-4 sm:gap-6
 
           transition-all
           duration-[800ms]
@@ -96,7 +114,7 @@ export default function Loader({ onComplete }) {
 
         {/* GIF STACK */}
 
-        <div className="relative w-32 h-32 md:w-48 md:h-48">
+        <div className="relative w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 shrink-0">
 
           {/* FIRST GIF */}
 
@@ -165,8 +183,7 @@ export default function Loader({ onComplete }) {
             flex
             items-center
             gap-1
-            mt-2
-            text-[10px]
+            text-[10px] sm:text-xs
             font-mono
             font-bold
             uppercase

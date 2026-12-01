@@ -10,7 +10,7 @@ import {
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import ShapeGrid from './components/ShapeGrid';
-import Aurora from './components/Aurora';
+import GradientASCII from './components/GradientASCII';
 import TargetCursor from './components/TargetCursor';
 import Cursor from './components/Cursor';
 import SFXManager from './components/SFXManager';
@@ -24,10 +24,14 @@ import TechStack from './pages/TechStack';
 import Projects from './pages/Projects';
 import Certificates from './pages/Certificates';
 import Gallery from './pages/Gallery';
+import Inquire from './pages/Inquire';
 import NotFound from './pages/NotFound';
 
 // --- Sections ---
 import FooterSection from './sections/Footer-Section';
+
+// --- Constants ---
+import { DEFAULT_PALETTE, getPaletteConfig } from './constants/palettes';
 
 const PROJECT_CATEGORIES = [
   'Websites',
@@ -46,10 +50,18 @@ export default function App() {
 
   const location = useLocation();
 
-  // --- Theme State ---
+  // --- Theme & Palette State ---
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'light';
+    return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
   });
+
+  const [palette, setPalette] = useState(() => {
+    const saved = localStorage.getItem('palette');
+    return getPaletteConfig(saved).id;
+  });
+
+  const activePalette = getPaletteConfig(palette);
+  const activeAccent = theme === 'dark' ? activePalette.accentDark : activePalette.accentLight;
 
   useEffect(() => {
     const root = document.documentElement;
@@ -63,9 +75,33 @@ export default function App() {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
+  useEffect(() => {
+    document.documentElement.dataset.palette = palette;
+    localStorage.setItem('palette', palette);
+  }, [palette]);
+
   const toggleTheme = () => {
     setTheme((previousTheme) => (previousTheme === 'dark' ? 'light' : 'dark'));
   };
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (
+        event.altKey &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.shiftKey &&
+        !event.repeat &&
+        (event.code === 'KeyP' || event.key.toLowerCase() === 'p')
+      ) {
+        event.preventDefault();
+        toggleTheme();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const validRoutes = [
     '/',
@@ -73,7 +109,8 @@ export default function App() {
     '/tech-stack',
     '/projects',
     '/certificates',
-    '/gallery'
+    '/gallery',
+    '/inquire'
   ];
 
   const isValidRoute = validRoutes.includes(location.pathname);
@@ -111,9 +148,9 @@ export default function App() {
         <>
           <Cursor theme={theme} />
           <TargetCursor
-            targetSelector="button, a, .cursor-target"
+            targetSelector="button:not([data-no-target-cursor]), a, .cursor-target"
             cursorColor="#9ca3af"
-            cursorColorOnTarget="#3B82F6"
+            cursorColorOnTarget={activeAccent}
             spinDuration={2}
             hideDefaultCursor={false}
           />
@@ -125,7 +162,7 @@ export default function App() {
         <div className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden xl:block">
           <LineSidebar
             items={['Tech Stack', 'Hardware Tools']}
-            accentColor="#3B82F6"
+            accentColor={activeAccent}
             textColor="#9ca3af"
             markerColor="#6c6c6c"
             showIndex
@@ -150,14 +187,22 @@ export default function App() {
       {isValidRoute && (
         <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-40 dark:opacity-60 transition-opacity duration-700">
           {theme === 'dark' ? (
-            <Aurora
-              colorStops={['#0284c7', '#3b82f6', '#6366f1']}
-              amplitude={1.2}
-              blend={0.6}
-              speed={0.8}
+            <ShapeGrid
+              shape="square"
+              direction="diagonal"
+              speed={0.5}
+              borderColor="rgba(255, 255, 255, 0.12)"
+              hoverFillColor={activePalette.gridHover}
             />
           ) : (
-            <ShapeGrid shape="square" direction="diagonal" speed={0.5} />
+            <GradientASCII
+              colors={activePalette.asciiColors}
+              shape="horizon"
+              speed={1}
+              lightMode={true}
+              gradientOpacity={0.85}
+              glyphOpacity={0.85}
+            />
           )}
         </div>
       )}
@@ -166,7 +211,14 @@ export default function App() {
       <div className="relative z-10 w-full max-w-[1320px] mx-auto px-4 lg:px-8 xl:px-12 py-6">
         
         {/* NAVBAR */}
-        {isValidRoute && <Navbar theme={theme} toggleTheme={toggleTheme} />}
+        {isValidRoute && (
+          <Navbar
+            theme={theme}
+            toggleTheme={toggleTheme}
+            palette={palette}
+            setPalette={setPalette}
+          />
+        )}
 
         {/* PAGE CONTENT */}
         <main className="w-full min-w-0 mt-8">
@@ -189,6 +241,7 @@ export default function App() {
             />
             <Route path="/certificates" element={<Certificates />} />
             <Route path="/gallery" element={<Gallery />} />
+            <Route path="/inquire" element={<Inquire />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

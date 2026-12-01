@@ -1,0 +1,13 @@
+.light-rays {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.light-rays__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

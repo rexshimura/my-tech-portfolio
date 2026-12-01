@@ -103,7 +103,7 @@ export default function ExperienceSidePanel() {
       <div className="relative flex-1 flex flex-col min-h-0">
         
         {/* Continuous Dynamic Vertical Line */}
-        <div className="absolute left-3 top-3 bottom-3 w-[2px] bg-blue-600 dark:bg-cyan-500 pointer-events-none" />
+        <div className="absolute left-3 top-3 bottom-3 w-[2px] bg-blue-600 dark:bg-blue-500 pointer-events-none" />
 
         {/* Dynamic Flex Container (stretches row gap to fit available panel height) */}
         <div className="flex flex-col justify-between h-full py-1">
@@ -120,12 +120,17 @@ export default function ExperienceSidePanel() {
                 {/* STATUS NODE */}
                 <div className="flex flex-col items-center shrink-0 w-6">
                   {isCurrentPhase ? (
-                    <div className="relative w-6 h-6 rounded-full z-10 flex items-center justify-center bg-white dark:bg-zinc-900 border-2 border-blue-600 dark:border-cyan-400 text-blue-600 dark:text-cyan-400 shadow-[0_0_12px_rgba(37,99,235,0.4)] dark:shadow-[0_0_12px_rgba(34,211,238,0.4)]">
-                      <div className="absolute inset-0 rounded-full bg-blue-500/20 dark:bg-cyan-400/20 animate-ping" />
-                      <div className="w-2 h-2 rounded-full bg-blue-600 dark:bg-cyan-400 animate-pulse" />
+                    <div
+                      className="relative w-6 h-6 rounded-full z-10 flex items-center justify-center bg-white dark:bg-zinc-900 border-2 border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400"
+                      style={{
+                        boxShadow: '0 0 12px color-mix(in srgb, var(--color-blue-400) 45%, transparent)'
+                      }}
+                    >
+                      <div className="absolute inset-0 rounded-full bg-blue-500/20 dark:bg-blue-400/20 animate-ping" />
+                      <div className="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse" />
                     </div>
                   ) : (
-                    <div className="w-6 h-6 rounded-full z-10 bg-blue-600 dark:bg-cyan-500 text-white flex items-center justify-center shadow-sm transition-transform group-hover:scale-105 duration-200">
+                    <div className="w-6 h-6 rounded-full z-10 bg-blue-600 text-white flex items-center justify-center shadow-sm transition-transform group-hover:scale-105 duration-200">
                       <Check size={12} strokeWidth={3} />
                     </div>
                   )}
@@ -134,7 +139,7 @@ export default function ExperienceSidePanel() {
                 {/* TEXT CONTENT LAYER */}
                 <div className="flex-1 min-w-0 pt-0.5">
                   <div className="flex justify-between items-baseline gap-4">
-                    <h3 className="font-bold text-[14px] leading-tight text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                    <h3 className="font-bold text-[14px] leading-tight text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       {exp.role}
                     </h3>
                   </div>
@@ -148,7 +153,7 @@ export default function ExperienceSidePanel() {
                       {exp.company}
                     </span>
                     <span className="text-gray-300 dark:text-zinc-700 text-[10px]">•</span>
-                    <span className={`text-[10px] font-mono font-bold tracking-tight ${isCurrentPhase ? 'text-blue-600 dark:text-cyan-400 font-extrabold uppercase' : 'text-gray-400 dark:text-gray-500'}`}>
+                    <span className={`text-[10px] font-mono font-bold tracking-tight ${isCurrentPhase ? 'text-blue-600 dark:text-blue-400 font-extrabold uppercase' : 'text-gray-400 dark:text-gray-500'}`}>
                       {exp.year}
                     </span>
                   </div>

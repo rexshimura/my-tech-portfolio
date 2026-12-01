@@ -17,6 +17,109 @@ body {
   @apply bg-[#0a0a0a] text-gray-300;
 }
 
+/* Palette accent overrides (eklipto is default) */
+:root,
+:root[data-palette="eklipto"] {
+  --color-blue-400: #52525b;
+  --color-blue-500: #27272a;
+  --color-blue-600: #18181b;
+}
+
+html.dark[data-palette="eklipto"] {
+  --color-blue-400: #ffffff;
+  --color-blue-500: #e4e4e7;
+  --color-blue-600: #27272a;
+}
+
+html.dark[data-palette="eklipto"] .hover\:bg-blue-500:hover {
+  color: #18181b;
+}
+
+:root[data-palette="takipsilim"] {
+  --color-blue-400: #fb923c;
+  --color-blue-500: #f97316;
+  --color-blue-600: #dc2626;
+}
+
+:root[data-palette="hampashangin"] {
+  --color-blue-400: #22d3ee;
+  --color-blue-500: #10b981;
+  --color-blue-600: #059669;
+}
+
+:root[data-palette="karimlang-dagat"] {
+  --color-blue-400: #a78bfa;
+  --color-blue-500: #7c3aed;
+  --color-blue-600: #4c1d95;
+}
+
+@property --color-blue-400 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #52525b;
+}
+
+@property --color-blue-500 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #27272a;
+}
+
+@property --color-blue-600 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #18181b;
+}
+
+@keyframes chroma-loop-light {
+  0%, 100% {
+    --color-blue-400: #eab308;
+    --color-blue-500: #ca8a04;
+    --color-blue-600: #fde047;
+  }
+  33% {
+    --color-blue-400: #3b82f6;
+    --color-blue-500: #2563eb;
+    --color-blue-600: #93c5fd;
+  }
+  66% {
+    --color-blue-400: #a855f7;
+    --color-blue-500: #7c3aed;
+    --color-blue-600: #ddd6fe;
+  }
+}
+
+@keyframes chroma-loop-dark {
+  0%, 100% {
+    --color-blue-400: #fef08a;
+    --color-blue-500: #fde047;
+    --color-blue-600: #facc15;
+  }
+  33% {
+    --color-blue-400: #bae6fd;
+    --color-blue-500: #93c5fd;
+    --color-blue-600: #60a5fa;
+  }
+  66% {
+    --color-blue-400: #f3e8ff;
+    --color-blue-500: #e9d5ff;
+    --color-blue-600: #d8b4fe;
+  }
+}
+
+:root[data-palette="chroma"] {
+  animation: chroma-loop-light 8s ease-in-out infinite;
+}
+
+html.dark[data-palette="chroma"] {
+  animation: chroma-loop-dark 8s ease-in-out infinite;
+}
+
+:root[data-palette="chroma"] .bg-blue-600,
+:root[data-palette="chroma"] .hover\:bg-blue-500:hover {
+  color: #18181b;
+}
+
 /* Minimalist Scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 3px;

@@ -188,7 +188,7 @@ export default function TechStackSection() {
   const secondRow = techLogos.slice(middleIndex);
 
   const renderTechItem = (item) => (
-    <div className="sfx-bop flex items-center gap-3 px-4 py-3 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/80 dark:bg-white/[0.03] text-gray-700 dark:text-gray-300 transition-all duration-300 hover:border-blue-500/30 hover:bg-blue-500/5 dark:hover:bg-blue-500/10 hover:text-blue-500 dark:hover:text-blue-400">
+    <div className="sfx-bop flex items-center gap-3 px-4 py-3 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/80 dark:bg-white/[0.03] text-gray-700 dark:text-gray-300 transition-colors duration-200 hover:border-blue-500/30 hover:bg-blue-500/5 dark:hover:bg-blue-500/10 hover:text-blue-500 dark:hover:text-blue-400">
 
       <span className="text-2xl flex items-center shrink-0">
         {item.node}

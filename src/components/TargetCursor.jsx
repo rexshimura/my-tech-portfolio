@@ -237,12 +237,49 @@ const TargetCursor = ({
       const cursorX = gsap.getProperty(cursorRef.current, 'x');
       const cursorY = gsap.getProperty(cursorRef.current, 'y');
 
-      targetCornerPositionsRef.current = [
-        { x: rect.left - borderWidth - offsetX, y: rect.top - borderWidth - offsetY },
-        { x: rect.right + borderWidth - cornerSize - offsetX, y: rect.top - borderWidth - offsetY },
-        { x: rect.right + borderWidth - cornerSize - offsetX, y: rect.bottom + borderWidth - cornerSize - offsetY },
-        { x: rect.left - borderWidth - offsetX, y: rect.bottom + borderWidth - cornerSize - offsetY }
-      ];
+      const isCircleTarget =
+        target.hasAttribute('data-cursor-circle') || target.classList.contains('rounded-full');
+
+      if (isCircleTarget) {
+        const pad = 4;
+        const halfW = rect.width / 2 + pad;
+        const halfH = rect.height / 2 + pad;
+        const circleRadii = ['100% 0 0 0', '0 100% 0 0', '0 0 100% 0', '0 0 0 100%'];
+
+        targetCornerPositionsRef.current = [
+          { x: rect.left - pad - offsetX, y: rect.top - pad - offsetY },
+          { x: rect.left + rect.width / 2 - offsetX, y: rect.top - pad - offsetY },
+          { x: rect.left + rect.width / 2 - offsetX, y: rect.top + rect.height / 2 - offsetY },
+          { x: rect.left - pad - offsetX, y: rect.top + rect.height / 2 - offsetY }
+        ];
+
+        corners.forEach((corner, i) => {
+          gsap.to(corner, {
+            width: halfW,
+            height: halfH,
+            borderRadius: circleRadii[i],
+            duration: 0.2,
+            ease: 'power2.out'
+          });
+        });
+      } else {
+        targetCornerPositionsRef.current = [
+          { x: rect.left - borderWidth - offsetX, y: rect.top - borderWidth - offsetY },
+          { x: rect.right + borderWidth - cornerSize - offsetX, y: rect.top - borderWidth - offsetY },
+          { x: rect.right + borderWidth - cornerSize - offsetX, y: rect.bottom + borderWidth - cornerSize - offsetY },
+          { x: rect.left - borderWidth - offsetX, y: rect.bottom + borderWidth - cornerSize - offsetY }
+        ];
+
+        corners.forEach((corner) => {
+          gsap.to(corner, {
+            width: cornerSize,
+            height: cornerSize,
+            borderRadius: '0px',
+            duration: 0.2,
+            ease: 'power2.out'
+          });
+        });
+      }
 
       isActiveRef.current = true;
       gsap.ticker.add(tickerFnRef.current);
@@ -292,7 +329,19 @@ const TargetCursor = ({
           ];
           const tl = gsap.timeline();
           corners.forEach((corner, index) => {
-            tl.to(corner, { x: positions[index].x, y: positions[index].y, duration: 0.3, ease: 'power3.out' }, 0);
+            tl.to(
+              corner,
+              {
+                x: positions[index].x,
+                y: positions[index].y,
+                width: cornerSize,
+                height: cornerSize,
+                borderRadius: '0px',
+                duration: 0.3,
+                ease: 'power3.out'
+              },
+              0
+            );
           });
         }
         resumeTimeout = setTimeout(() => {

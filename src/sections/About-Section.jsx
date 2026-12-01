@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Check } from 'lucide-react';
 
 export default function AboutSection() {
   // Set "What I Can Do For You" to open by default
@@ -86,29 +86,31 @@ export default function AboutSection() {
 
   return (
     <div className="p-8 rounded-3xl border border-gray-200 dark:border-white/10 bg-white/40 dark:bg-zinc-950/20 backdrop-blur-md shadow-sm transition-all duration-300">
-      
-      {/* Header with 3D Icon (004.png) */}
-      <div className="flex items-center gap-3 mb-6">
-        <div className="relative shrink-0 w-8 h-8 flex items-center justify-center">
-          <img 
-            src="/3d/004.png" 
-            alt="About Me Icon" 
-            className="w-10 h-10 max-w-none object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)] dark:drop-shadow-[0_4px_12px_rgba(59,130,246,0.25)] pointer-events-none"
-            onError={(e) => {
-              e.target.style.display = 'none';
-            }}
-          />
-        </div>
-        <h2 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">
-          About Me
-        </h2>
-      </div>
 
       {/* Main Intro */}
       <div className="space-y-6 text-gray-600 dark:text-gray-400 leading-relaxed text-sm font-medium">
-        <p>
-          I design, build, and automate digital experiences. My expertise spans <strong className="text-gray-900 dark:text-white">UI/UX Design</strong>, <strong className="text-gray-900 dark:text-white">Full-Stack Development</strong>, <strong className="text-gray-900 dark:text-white">Graphic Design</strong>, <strong className="text-gray-900 dark:text-white">AI Video Creation</strong>, <strong className="text-gray-900 dark:text-white">Game Development</strong>, <strong className="text-gray-900 dark:text-white">Chrome Extensions</strong>, and <strong className="text-gray-900 dark:text-white">Desktop Automation</strong> — turning ideas into practical, user-friendly tools.
-        </p>
+        <div className="space-y-4">
+          <h3 className="text-2xl sm:text-[26px] font-black text-gray-900 dark:text-white tracking-tight leading-[1.15]">
+            Custom business software, built to keep running and scale with you.
+          </h3>
+
+          <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            I design, build and maintain custom web platforms, mobile &amp; desktop apps, AI-powered workflows, Chrome extensions, admin dashboards, ERPs, booking &amp; clinic systems, and company websites for growing businesses.
+          </p>
+
+          <ul className="space-y-2 pt-1">
+            {[
+              'Scope, timeline and cost agreed before work starts',
+              'You deal directly with the developer who builds it',
+              'Support and maintenance after launch'
+            ].map((point) => (
+              <li key={point} className="flex items-start gap-2.5 text-xs sm:text-[13px] font-semibold text-gray-800 dark:text-gray-200">
+                <Check size={15} strokeWidth={2.75} className="text-blue-500 dark:text-blue-400 shrink-0 mt-0.5" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {/* 1. COLLAPSIBLE DROPDOWN: What I Can Do For You (005.png - DEFAULT OPEN) */}
         <div className="rounded-2xl border border-gray-200/80 dark:border-white/10 overflow-hidden bg-gray-50/50 dark:bg-white/[0.01] transition-all">
