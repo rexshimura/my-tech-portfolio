@@ -1,13 +1,99 @@
 import React from 'react';
 import { Code2 } from 'lucide-react';
-import * as SimpleIcons from 'react-icons/si';
+import {
+  SiReact,
+  SiExpo,
+  SiInertia,
+  SiNextdotjs,
+  SiVuedotjs,
+  SiVite,
+  SiLaravel,
+  SiTailwindcss,
+  SiBootstrap,
+  SiXendit,
+  SiHtml5,
+  SiJavascript,
+  SiTypescript,
+  SiPhp,
+  SiOpenjdk,
+  SiPython,
+  SiC,
+  SiCplusplus,
+  SiMysql,
+  SiGnubash,
+  SiNodedotjs,
+  SiFirebase,
+  SiVercel,
+  SiFlask,
+  SiDjango,
+  SiGooglegemini,
+  SiSupabase,
+  SiArduino,
+  SiRaspberrypi,
+  SiEspressif,
+  SiCisco,
+  SiPostgresql,
+  SiMongodb,
+  SiQt,
+  SiFigma,
+  SiGit,
+  SiGithub,
+  SiNotion,
+  SiTrello,
+  SiJetbrains,
+  SiClickup
+} from 'react-icons/si';
 import { FaCode } from 'react-icons/fa';
 import LogoLoop from '../components/LogoLoop';
+
+const SIMPLE_ICONS = {
+  SiReact,
+  SiExpo,
+  SiInertia,
+  SiNextdotjs,
+  SiVuedotjs,
+  SiVite,
+  SiLaravel,
+  SiTailwindcss,
+  SiBootstrap,
+  SiXendit,
+  SiHtml5,
+  SiJavascript,
+  SiTypescript,
+  SiPhp,
+  SiOpenjdk,
+  SiPython,
+  SiC,
+  SiCplusplus,
+  SiMysql,
+  SiGnubash,
+  SiNodedotjs,
+  SiFirebase,
+  SiVercel,
+  SiFlask,
+  SiDjango,
+  SiGooglegemini,
+  SiSupabase,
+  SiArduino,
+  SiRaspberrypi,
+  SiEspressif,
+  SiCisco,
+  SiPostgresql,
+  SiMongodb,
+  SiQt,
+  SiFigma,
+  SiGit,
+  SiGithub,
+  SiNotion,
+  SiTrello,
+  SiJetbrains,
+  SiClickup
+};
 
 export default function TechStackSection() {
 
   const getIcon = (iconName) => {
-    const Icon = SimpleIcons[iconName];
+    const Icon = SIMPLE_ICONS[iconName];
 
     if (Icon) {
       return <Icon />;
@@ -202,7 +288,7 @@ export default function TechStackSection() {
   );
 
   return (
-    <div className="p-8 rounded-3xl border border-gray-200 dark:border-white/10 bg-white/40 dark:bg-zinc-950/20 backdrop-blur-md shadow-sm transition-all duration-300">
+    <div className="rigid-panel p-8 rounded-3xl border border-gray-200 dark:border-white/10 bg-white/40 dark:bg-zinc-950/20 backdrop-blur-md shadow-sm transition-all duration-300">
 
       {/* Header */}
       <div className="flex items-center gap-3 mb-10">

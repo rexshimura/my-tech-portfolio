@@ -16,6 +16,7 @@ export default function TechStack() {
   return (
     <div
       className={`
+        rigid-page-stack
         space-y-8
         transition-all
         duration-700
@@ -33,6 +34,7 @@ export default function TechStack() {
       <div
         id="tech-stack"
         className={`
+          rigid-section-slot
           scroll-mt-32
           transition-all
           duration-700
@@ -53,6 +55,7 @@ export default function TechStack() {
       <div
         id="hardware-tools"
         className={`
+          rigid-section-slot
           scroll-mt-32
           transition-all
           duration-700

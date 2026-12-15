@@ -17,6 +17,13 @@ body {
   @apply bg-[#0a0a0a] text-gray-300;
 }
 
+/* Compact proportional typography scale on mobile viewports */
+@media (max-width: 639px) {
+  html {
+    font-size: 13.5px;
+  }
+}
+
 /* Palette accent overrides (eklipto is default) */
 :root,
 :root[data-palette="eklipto"] {
@@ -137,4 +144,371 @@ html.dark[data-palette="chroma"] {
 .mask-fade {
   mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+}
+
+@keyframes pill-shine {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  45%, 100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+.animate-pill-shine {
+  animation: pill-shine 3.2s ease-in-out infinite;
+}
+
+/* 3D Orbital Cards around Centerpiece Hero Portrait */
+.hero-orbit-stage {
+  --orbit-rx: 130px;
+  --orbit-ry: 26px;
+}
+
+@media (min-width: 640px) {
+  .hero-orbit-stage {
+    --orbit-rx: 210px;
+    --orbit-ry: 38px;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-orbit-stage {
+    --orbit-rx: 305px;
+    --orbit-ry: 52px;
+  }
+}
+
+@keyframes sun-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-sun-spin {
+  animation: sun-spin 22s linear infinite;
+}
+
+/* 1-Row Hardware Tools Swipeable Carousel */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Skip layout & paint work for off-screen sections in single-page scroll mode */
+.onepage-section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+:root[data-layout="rigid"] .hardware-marquee-viewport {
+  border: 1px solid var(--rigid-border);
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+:root[data-layout="rigid"] .hardware-marquee-track {
+  gap: 0 !important;
+}
+
+:root[data-layout="rigid"] .hardware-carousel-card {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-left: 0 !important;
+  border-right: 1px solid var(--rigid-border) !important;
+  background-color: var(--rigid-cell-bg) !important;
+  box-shadow: none !important;
+}
+
+@keyframes hero-orbit {
+  0% {
+    transform: translate3d(var(--orbit-rx), 0px, 0) scale(0.92);
+    z-index: 25;
+    opacity: 0.92;
+  }
+  12.5% {
+    transform: translate3d(calc(var(--orbit-rx) * 0.707), calc(var(--orbit-ry) * 0.707), 0) scale(1.01);
+    z-index: 30;
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(0px, var(--orbit-ry), 0) scale(1.06);
+    z-index: 30;
+    opacity: 1;
+  }
+  37.5% {
+    transform: translate3d(calc(var(--orbit-rx) * -0.707), calc(var(--orbit-ry) * 0.707), 0) scale(1.01);
+    z-index: 30;
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(calc(var(--orbit-rx) * -1), 0px, 0) scale(0.92);
+    z-index: 10;
+    opacity: 0.88;
+  }
+  62.5% {
+    transform: translate3d(calc(var(--orbit-rx) * -0.707), calc(var(--orbit-ry) * -0.707), 0) scale(0.82);
+    z-index: 5;
+    opacity: 0.62;
+  }
+  75% {
+    transform: translate3d(0px, calc(var(--orbit-ry) * -1), 0) scale(0.76);
+    z-index: 5;
+    opacity: 0.48;
+  }
+  87.5% {
+    transform: translate3d(calc(var(--orbit-rx) * 0.707), calc(var(--orbit-ry) * -0.707), 0) scale(0.82);
+    z-index: 5;
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(var(--orbit-rx), 0px, 0) scale(0.92);
+    z-index: 25;
+    opacity: 0.92;
+  }
+}
+
+.hero-orbit-card {
+  animation: hero-orbit 18s linear infinite;
+  will-change: transform, opacity;
+}
+
+.hero-orbit-stage:hover .hero-orbit-card {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   RIGID LAYOUT MODE (Zero-radius architectural hairline grid)
+   Default mode is "seamless" — these rules activate only when
+   <html data-layout="rigid"> is set via the Navbar layout toggle.
+   ========================================================================== */
+
+:root[data-layout="rigid"] {
+  --rigid-border: rgba(17, 24, 39, 0.14);
+  --rigid-border-subtle: rgba(17, 24, 39, 0.08);
+  --rigid-surface: rgba(255, 255, 255, 0.9);
+  --rigid-bar: rgba(255, 255, 255, 0.96);
+  --rigid-cell-bg: #ffffff;
+}
+
+html.dark[data-layout="rigid"] {
+  --rigid-border: rgba(255, 255, 255, 0.13);
+  --rigid-border-subtle: rgba(255, 255, 255, 0.07);
+  --rigid-surface: rgba(11, 12, 16, 0.88);
+  --rigid-bar: rgba(10, 11, 15, 0.96);
+  --rigid-cell-bg: #0e0f14;
+}
+
+/* Pure zero corner radius across all UI surfaces, buttons, inputs, tags, and modals */
+:root[data-layout="rigid"] *,
+:root[data-layout="rigid"] *::before,
+:root[data-layout="rigid"] *::after {
+  border-radius: 0px !important;
+}
+
+/* GlideSelect custom properties override */
+:root[data-layout="rigid"] .glide-select {
+  --gs-radius: 0px !important;
+  --gs-inner-radius: 0px !important;
+}
+
+:root[data-layout="rigid"] .glide-select__menu {
+  box-shadow: none !important;
+  border-color: var(--rigid-border) !important;
+}
+
+/* Continuous outer architectural vertical guide rails */
+:root[data-layout="rigid"] .app-shell {
+  min-height: 100vh;
+  padding: 0 !important;
+  border-left: 1px solid var(--rigid-border);
+  border-right: 1px solid var(--rigid-border);
+}
+
+/* Flush pinned top navbar bar */
+:root[data-layout="rigid"] .app-navbar {
+  top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+:root[data-layout="rigid"] .app-navbar-inner {
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 1px solid var(--rigid-border) !important;
+  background-color: var(--rigid-bar) !important;
+  box-shadow: none !important;
+}
+
+:root[data-layout="rigid"] .app-nav-link-active {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Space between pinned header bar and main content, framed by crisp hairline */
+:root[data-layout="rigid"] .app-main {
+  margin-top: 1.5rem !important;
+  border-top: 1px solid var(--rigid-border);
+}
+
+:root[data-layout="rigid"] .app-footer-wrap {
+  margin-top: 0 !important;
+}
+
+/* Collapse vertical spacing between page sections into crisp 1px rules */
+:root[data-layout="rigid"] .rigid-onepage-stack {
+  gap: 0 !important;
+  row-gap: 0 !important;
+}
+
+:root[data-layout="rigid"] .rigid-onepage-stack > section {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+:root[data-layout="rigid"] .rigid-onepage-stack > section + section {
+  border-top: 1px solid var(--rigid-border);
+}
+
+:root[data-layout="rigid"] .rigid-page-stack {
+  gap: 0 !important;
+  row-gap: 0 !important;
+}
+
+:root[data-layout="rigid"] .rigid-page-stack > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Flatten soft floating panels into matte hairline-bordered architectural blocks */
+:root[data-layout="rigid"] .rigid-panel {
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 1px solid var(--rigid-border) !important;
+  background-color: var(--rigid-surface) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Disable redundant backdrop-blur on large scrolling panels in Seamless mode too for smooth 60fps scrolling */
+.rigid-panel {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-layout="rigid"] .app-main > .rigid-panel,
+:root[data-layout="rigid"] .rigid-page-stack > :last-child > .rigid-panel {
+  border-bottom: 0 !important;
+}
+
+/* Hide soft ambient glow blobs in Rigid mode for a crisp matte finish */
+:root[data-layout="rigid"] .rigid-ambient-blob {
+  display: none !important;
+}
+
+/* About page tabbed lower section (What I Offer | Pricing | Path) */
+:root[data-layout="rigid"] .rigid-about-tabs-wrap {
+  gap: 0 !important;
+}
+
+:root[data-layout="rigid"] .rigid-about-tabs-wrap > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+:root[data-layout="rigid"] .rigid-about-tabs-bar {
+  gap: 0 !important;
+  padding: 0 !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 1px solid var(--rigid-border) !important;
+  background-color: var(--rigid-bar) !important;
+  box-shadow: none !important;
+}
+
+:root[data-layout="rigid"] .rigid-about-tab-btn + .rigid-about-tab-btn {
+  border-left: 1px solid var(--rigid-border);
+}
+
+:root[data-layout="rigid"] .rigid-about-tab-content .rigid-panel {
+  border-bottom: 0 !important;
+}
+
+/* Projects page sidebar + main display split */
+:root[data-layout="rigid"] .rigid-projects-split {
+  gap: 0 !important;
+  border-bottom: 1px solid var(--rigid-border);
+}
+
+:root[data-layout="rigid"] .rigid-projects-sidebar {
+  background-color: var(--rigid-surface);
+}
+
+:root[data-layout="rigid"] .rigid-projects-sidebar-card {
+  top: 4.25rem !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 1px solid var(--rigid-border) !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:root[data-layout="rigid"] .rigid-projects-main {
+  border-bottom: 0 !important;
+}
+
+@media (min-width: 1280px) {
+  :root[data-layout="rigid"] .rigid-projects-sidebar {
+    border-right: 1px solid var(--rigid-border);
+  }
+
+  :root[data-layout="rigid"] .rigid-projects-sidebar-card {
+    border-bottom: 0 !important;
+  }
+}
+
+/* Structural hairline matrix for 3-column card grids (Hardware, Projects, Certificates) */
+:root[data-layout="rigid"] .rigid-cells-grid {
+  gap: 0 !important;
+  padding: 1px 0 0 1px;
+}
+
+:root[data-layout="rigid"] .rigid-cells-grid > * {
+  border: 1px solid var(--rigid-border) !important;
+  margin: -1px 0 0 -1px;
+  box-shadow: none !important;
+  background-color: var(--rigid-cell-bg) !important;
+  position: relative;
+}
+
+:root[data-layout="rigid"] .rigid-cells-grid > *:hover {
+  border-color: var(--color-blue-500) !important;
+  z-index: 2;
+}
+
+/* Footer flush architectural finish */
+:root[data-layout="rigid"] .rigid-footer {
+  border-top: 1px solid var(--rigid-border) !important;
+  background-color: var(--rigid-surface);
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+}
+
+/* Flatten heavy drop-shadows on inner cards/buttons in Rigid mode */
+:root[data-layout="rigid"] .shadow-xl,
+:root[data-layout="rigid"] .shadow-lg,
+:root[data-layout="rigid"] .shadow-md,
+:root[data-layout="rigid"] .shadow-sm {
+  box-shadow: none !important;
 }

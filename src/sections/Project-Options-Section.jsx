@@ -1,23 +1,35 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown } from 'lucide-react';
+import {
+  ChevronDown,
+  Flame,
+  Globe,
+  Sparkles,
+  Smartphone,
+  Monitor,
+  Puzzle,
+  Cpu,
+  Gamepad2,
+  Wrench
+} from 'lucide-react';
 
 const CATEGORIES = [
-  { id: 'Featured', label: 'Featured', icon: <img src="/3d/010.png" alt="Featured" className="w-5 h-5 object-contain drop-shadow-sm" /> },
-  { id: 'Websites', label: 'Websites', icon: <img src="/3d/011.png" alt="Websites" className="w-5 h-5 object-contain drop-shadow-sm" /> },
-  { id: 'Integrated AI', label: 'Integrated AI', icon: <img src="/3d/012.png" alt="Integrated AI" className="w-5 h-5 object-contain drop-shadow-sm" /> },
-  { id: 'Mobile', label: 'Mobile', icon: <img src="/3d/013.png" alt="Mobile" className="w-5 h-5 object-contain drop-shadow-sm" /> },
-  { id: 'Desktop', label: 'Desktop', icon: <img src="/3d/014.png" alt="Desktop" className="w-5 h-5 object-contain drop-shadow-sm" /> },
-  { id: 'Extensions', label: 'Extensions', icon: <img src="/3d/015.png" alt="Extensions" className="w-5 h-5 object-contain drop-shadow-sm" /> },
-  { id: 'IoT', label: 'IoT', icon: <img src="/3d/016.png" alt="IoT" className="w-5 h-5 object-contain drop-shadow-sm" /> },
-  { id: 'Games', label: 'Games', icon: <img src="/3d/017.png" alt="Games" className="w-5 h-5 object-contain drop-shadow-sm" /> },
-  { id: 'Tools', label: 'Tools', icon: <img src="/3d/018.png" alt="Tools" className="w-5 h-5 object-contain drop-shadow-sm" /> },
+  { id: 'Featured', label: 'Featured', Icon: Flame },
+  { id: 'Websites', label: 'Websites', Icon: Globe },
+  { id: 'Integrated AI', label: 'Integrated AI', Icon: Sparkles },
+  { id: 'Mobile', label: 'Mobile', Icon: Smartphone },
+  { id: 'Desktop', label: 'Desktop', Icon: Monitor },
+  { id: 'Extensions', label: 'Extensions', Icon: Puzzle },
+  { id: 'IoT', label: 'IoT', Icon: Cpu },
+  { id: 'Games', label: 'Games', Icon: Gamepad2 },
+  { id: 'Tools', label: 'Tools', Icon: Wrench },
 ];
 
 export default function ProjectOptionsSection({ activeCategory, onSelectCategory }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const activeCatObj = CATEGORIES.find((c) => c.id === activeCategory) || CATEGORIES[0];
+  const ActiveIcon = activeCatObj.Icon;
 
   const handleSelect = (id) => {
     onSelectCategory(id);
@@ -25,10 +37,10 @@ export default function ProjectOptionsSection({ activeCategory, onSelectCategory
   };
 
   return (
-    <aside className="w-full xl:w-64 shrink-0">
+    <aside className="rigid-projects-sidebar w-full xl:w-64 shrink-0">
       <motion.div 
         layout 
-        className="sticky top-28 p-3 sm:p-4 rounded-3xl border border-gray-200 dark:border-white/10 bg-white/40 dark:bg-zinc-950/20 backdrop-blur-md shadow-sm space-y-2"
+        className="rigid-projects-sidebar-card sticky top-28 p-3 sm:p-4 rounded-3xl border border-gray-200 dark:border-white/10 bg-white/40 dark:bg-zinc-950/20 backdrop-blur-md shadow-sm space-y-2"
         transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
       >
         
@@ -48,7 +60,7 @@ export default function ProjectOptionsSection({ activeCategory, onSelectCategory
           >
             <div className="flex items-center gap-3">
               <span className="text-blue-500 dark:text-blue-400">
-                {activeCatObj.icon}
+                <ActiveIcon size={17} strokeWidth={2.2} />
               </span>
               <span>{activeCatObj.label}</span>
             </div>
@@ -73,6 +85,7 @@ export default function ProjectOptionsSection({ activeCategory, onSelectCategory
                   <div className="grid grid-cols-2 gap-1.5 relative">
                     {CATEGORIES.map((cat) => {
                       const isActive = activeCategory === cat.id;
+                      const CatIcon = cat.Icon;
 
                       return (
                         <button
@@ -92,8 +105,8 @@ export default function ProjectOptionsSection({ activeCategory, onSelectCategory
                             />
                           )}
                           
-                          <span className={`relative z-10 shrink-0 transition-colors duration-300 ${isActive ? 'text-white' : 'group-hover:scale-110'}`}>
-                            {cat.icon}
+                          <span className={`relative z-10 shrink-0 transition-colors duration-300 ${isActive ? 'text-white' : 'text-blue-500 dark:text-blue-400 group-hover:scale-110'}`}>
+                            <CatIcon size={16} strokeWidth={2.2} />
                           </span>
                           <span className="relative z-10 truncate">{cat.label}</span>
                         </button>
@@ -110,6 +123,7 @@ export default function ProjectOptionsSection({ activeCategory, onSelectCategory
         <nav className="hidden xl:flex xl:flex-col gap-1.5 relative">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
+            const CatIcon = cat.Icon;
 
             return (
               <button
@@ -129,8 +143,8 @@ export default function ProjectOptionsSection({ activeCategory, onSelectCategory
                   />
                 )}
                 
-                <span className={`relative z-10 transition-transform duration-300 ${isActive ? '' : 'group-hover:scale-110'}`}>
-                  {cat.icon}
+                <span className={`relative z-10 transition-all duration-300 ${isActive ? 'text-white' : 'text-blue-500 dark:text-blue-400 group-hover:scale-110'}`}>
+                  <CatIcon size={17} strokeWidth={2.2} />
                 </span>
                 <span className="relative z-10">{cat.label}</span>
               </button>

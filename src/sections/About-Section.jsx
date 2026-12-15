@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { ChevronDown, Check } from 'lucide-react';
 
 export default function AboutSection() {
-  // Set "What I Can Do For You" to open by default
-  const [isValueOpen, setIsValueOpen] = useState(true);
-  // Set Education to closed by default
+  // Keep detail panels collapsed by default so the About page stays clean and breathable
+  const [isValueOpen, setIsValueOpen] = useState(false);
   const [isEducationOpen, setIsEducationOpen] = useState(false);
+  const [isMoreTagsOpen, setIsMoreTagsOpen] = useState(false);
 
   const valueProps = [
     {
@@ -85,7 +85,7 @@ export default function AboutSection() {
   const unifiedTagStyles = "text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-gray-50 dark:bg-white/5 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/10 hover:bg-blue-500/5 dark:hover:bg-blue-500/10 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/20 dark:hover:border-blue-500/30 transition-all duration-200 cursor-default sfx-bop";
 
   return (
-    <div className="p-8 rounded-3xl border border-gray-200 dark:border-white/10 bg-white/40 dark:bg-zinc-950/20 backdrop-blur-md shadow-sm transition-all duration-300">
+    <div className="rigid-panel rigid-about-left p-8 rounded-3xl border border-gray-200 dark:border-white/10 bg-white/40 dark:bg-zinc-950/20 backdrop-blur-md shadow-sm transition-all duration-300">
 
       {/* Main Intro */}
       <div className="space-y-6 text-gray-600 dark:text-gray-400 leading-relaxed text-sm font-medium">
@@ -94,7 +94,7 @@ export default function AboutSection() {
             Custom business software, built to keep running and scale with you.
           </h3>
 
-          <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p className="text-xs sm:text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">
             I design, build and maintain custom web platforms, mobile &amp; desktop apps, AI-powered workflows, Chrome extensions, admin dashboards, ERPs, booking &amp; clinic systems, and company websites for growing businesses.
           </p>
 
@@ -104,8 +104,8 @@ export default function AboutSection() {
               'You deal directly with the developer who builds it',
               'Support and maintenance after launch'
             ].map((point) => (
-              <li key={point} className="flex items-start gap-2.5 text-xs sm:text-[13px] font-semibold text-gray-800 dark:text-gray-200">
-                <Check size={15} strokeWidth={2.75} className="text-blue-500 dark:text-blue-400 shrink-0 mt-0.5" />
+              <li key={point} className="flex items-start gap-2.5 text-[11px] sm:text-xs font-semibold text-gray-800 dark:text-gray-200">
+                <Check size={14} strokeWidth={2.75} className="text-blue-500 dark:text-blue-400 shrink-0 mt-0.5" />
                 <span>{point}</span>
               </li>
             ))}
@@ -168,7 +168,7 @@ export default function AboutSection() {
                         <h4 className="text-xs font-bold text-gray-900 dark:text-white mb-0.5">
                           {item.title}
                         </h4>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 leading-normal">
+                        <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-normal">
                           {item.desc}
                         </p>
                       </div>
@@ -265,11 +265,24 @@ export default function AboutSection() {
 
         <hr className="border-gray-100 dark:border-white/5 my-4" />
 
-        {/* Tag Rows */}
-        <div className="space-y-2 pt-1">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
-            Core Focus
-          </h3>
+        {/* Tag Rows: Core Focus visible, additional tags expandable */}
+        <div className="space-y-3 pt-1">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+              Core Focus
+            </h3>
+            <button
+              type="button"
+              onClick={() => setIsMoreTagsOpen((prev) => !prev)}
+              className="cursor-target inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+            >
+              <span>{isMoreTagsOpen ? 'Hide extra tags' : `Show all (+${buildsTags.length + futureTags.length})`}</span>
+              <ChevronDown
+                size={13}
+                className={`transition-transform duration-300 ${isMoreTagsOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+          </div>
           <div className="flex flex-wrap gap-2">
             {coreFocusTags.map((tag) => (
               <span key={tag} className={unifiedTagStyles}>
@@ -279,29 +292,39 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <div className="space-y-2 pt-1">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
-            Mainly Built & Done
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {buildsTags.map((tag) => (
-              <span key={tag} className={unifiedTagStyles}>
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
+        <div
+          className={`grid transition-all duration-300 ease-in-out ${
+            isMoreTagsOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="space-y-4 pt-2">
+              <div className="space-y-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                  Mainly Built &amp; Done
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {buildsTags.map((tag) => (
+                    <span key={tag} className={unifiedTagStyles}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
 
-        <div className="space-y-2 pt-1">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
-            Future Steps
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {futureTags.map((tag) => (
-              <span key={tag} className={unifiedTagStyles}>
-                {tag}
-              </span>
-            ))}
+              <div className="space-y-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                  Future Steps
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {futureTags.map((tag) => (
+                    <span key={tag} className={unifiedTagStyles}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 

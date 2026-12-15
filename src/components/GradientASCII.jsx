@@ -753,7 +753,13 @@ const GradientASCII = ({
         ready = true;
       }
       const s = settingsRef.current;
-      const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
+      const targetFps = s.fps || 30;
+      const frameInterval = targetFps >= 60 ? 0 : 1000 / targetFps;
+      if (frameInterval && last && now - last < frameInterval) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / targetFps;
       last = now;
       if (!reduce) {
         time += dt * s.speed * 0.5;

@@ -203,7 +203,15 @@ const useAnimationLoop = (
       };
     }
 
+    let isVisible = false;
+
     const animate = (timestamp) => {
+      if (!isVisible || document.hidden) {
+        rafRef.current = null;
+        lastTimestampRef.current = null;
+        return;
+      }
+
       if (
         lastTimestampRef.current === null
       ) {
@@ -272,12 +280,21 @@ const useAnimationLoop = (
         );
     };
 
-    rafRef.current =
-      requestAnimationFrame(
-        animate
-      );
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && rafRef.current === null) {
+          lastTimestampRef.current = null;
+          rafRef.current = requestAnimationFrame(animate);
+        }
+      },
+      { rootMargin: '120px' }
+    );
+
+    observer.observe(track);
 
     return () => {
+      observer.disconnect();
       if (
         rafRef.current !== null
       ) {

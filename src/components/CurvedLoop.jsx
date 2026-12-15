@@ -49,9 +49,17 @@ const CurvedLoop = ({
   }, [spacing]);
 
   useEffect(() => {
-    if (!spacing || !ready) return;
+    const el = textPathRef.current;
+    if (!spacing || !ready || !el) return undefined;
+
     let frame = 0;
+    let isVisible = false;
+
     const step = () => {
+      if (!isVisible) {
+        frame = 0;
+        return;
+      }
       if (!dragRef.current && textPathRef.current) {
         const delta = dirRef.current === 'right' ? speed : -speed;
         const currentOffset = parseFloat(textPathRef.current.getAttribute('startOffset') || '0');
@@ -60,12 +68,27 @@ const CurvedLoop = ({
         if (newOffset <= -wrapPoint) newOffset += wrapPoint;
         if (newOffset > 0) newOffset -= wrapPoint;
         textPathRef.current.setAttribute('startOffset', newOffset + 'px');
-        setOffset(newOffset);
       }
       frame = requestAnimationFrame(step);
     };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !frame) {
+          frame = requestAnimationFrame(step);
+        }
+      },
+      { rootMargin: '100px' }
+    );
+
+    const container = el.closest('div');
+    if (container) observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [spacing, speed, ready]);
 
   const onPointerDown = e => {

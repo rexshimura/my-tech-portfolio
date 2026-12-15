@@ -6,12 +6,12 @@ export default function TribalPattern() {
       aria-hidden="true"
       className="absolute inset-0 pointer-events-none overflow-hidden select-none"
       style={{
-        maskImage: 'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 30%, black 65%)',
-        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 30%, black 65%)'
+        maskImage: 'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.15) 38%, black 75%)',
+        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.15) 38%, black 75%)'
       }}
     >
       {/* Light mode: black-on-white artwork tinted via screen, then white removed via multiply */}
-      <div className="relative w-full h-full dark:hidden isolate mix-blend-multiply opacity-25 transition-opacity duration-300">
+      <div className="relative w-full h-full dark:hidden isolate mix-blend-multiply opacity-[0.07] sm:opacity-[0.11] transition-opacity duration-300">
         <img
           src="/banner/banner.png"
           alt=""
@@ -26,7 +26,7 @@ export default function TribalPattern() {
       </div>
 
       {/* Dark mode: inverted white-on-black artwork tinted via multiply, then black removed via screen */}
-      <div className="relative w-full h-full hidden dark:block isolate mix-blend-screen opacity-30 transition-opacity duration-300">
+      <div className="relative w-full h-full hidden dark:block isolate mix-blend-screen opacity-[0.08] sm:opacity-[0.12] transition-opacity duration-300">
         <img
           src="/banner/banner.png"
           alt=""

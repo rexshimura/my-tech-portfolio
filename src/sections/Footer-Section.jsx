@@ -25,7 +25,7 @@ export default function FooterSection() {
   ];
 
   return (
-    <footer className="relative pt-16 pb-8 border-t border-gray-200 dark:border-white/5 flex flex-col items-center gap-6 px-4 overflow-visible font-sans">
+    <footer className="rigid-footer relative pt-16 pb-8 border-t border-gray-200 dark:border-white/5 flex flex-col items-center gap-6 px-4 overflow-visible font-sans">
       
       {/* Top Row: Brand & Socials */}
       <div className="w-full flex flex-col md:flex-row justify-between items-center gap-6 md:gap-10">

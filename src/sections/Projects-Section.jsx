@@ -1,6 +1,17 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Flame,
+  Globe,
+  Sparkles,
+  Smartphone,
+  Monitor,
+  Puzzle,
+  Cpu,
+  Gamepad2,
+  Wrench
+} from 'lucide-react';
 import ExpandSelectedProject from './Expand-Selected-Project';
 import RotatingText from '../components/RotatingText';
 import { projectsData } from './Projects-Data';
@@ -27,18 +38,18 @@ export default function ProjectsSection({ activeCategory = 'Websites' }) {
   }, [activeCategory, featuredProject]);
 
   const getCategoryIcon = (category) => {
-    const baseClass = "w-5 h-5 object-contain shrink-0 drop-shadow-sm";
+    const baseClass = "text-blue-500 dark:text-blue-400 shrink-0";
     switch (category) {
-      case 'Featured':      return <img src="/3d/010.png" alt="Featured" className={`${baseClass} animate-pulse`} />;
-      case 'Websites':      return <img src="/3d/011.png" alt="Websites" className={baseClass} />;
-      case 'Integrated AI': return <img src="/3d/012.png" alt="Integrated AI" className={baseClass} />;
-      case 'Mobile':        return <img src="/3d/013.png" alt="Mobile" className={baseClass} />;
-      case 'Desktop':       return <img src="/3d/014.png" alt="Desktop" className={baseClass} />;
-      case 'Extensions':    return <img src="/3d/015.png" alt="Extensions" className={baseClass} />;
-      case 'IoT':           return <img src="/3d/016.png" alt="IoT" className={baseClass} />;
-      case 'Games':         return <img src="/3d/017.png" alt="Games" className={baseClass} />;
-      case 'Tools':         return <img src="/3d/018.png" alt="Tools" className={baseClass} />;
-      default:              return <img src="/3d/011.png" alt="Default" className={baseClass} />;
+      case 'Featured':      return <Flame size={19} strokeWidth={2.2} className={`${baseClass} animate-pulse`} />;
+      case 'Websites':      return <Globe size={19} strokeWidth={2.2} className={baseClass} />;
+      case 'Integrated AI': return <Sparkles size={19} strokeWidth={2.2} className={baseClass} />;
+      case 'Mobile':        return <Smartphone size={19} strokeWidth={2.2} className={baseClass} />;
+      case 'Desktop':       return <Monitor size={19} strokeWidth={2.2} className={baseClass} />;
+      case 'Extensions':    return <Puzzle size={19} strokeWidth={2.2} className={baseClass} />;
+      case 'IoT':           return <Cpu size={19} strokeWidth={2.2} className={baseClass} />;
+      case 'Games':         return <Gamepad2 size={19} strokeWidth={2.2} className={baseClass} />;
+      case 'Tools':         return <Wrench size={19} strokeWidth={2.2} className={baseClass} />;
+      default:              return <Globe size={19} strokeWidth={2.2} className={baseClass} />;
     }
   };
 
@@ -139,11 +150,10 @@ export default function ProjectsSection({ activeCategory = 'Websites' }) {
         currentProjects.length > 0 ? (
           <div 
             key={`grid-${activeCategory}`}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            className="rigid-cells-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
           >
             {currentProjects.map((p, idx) => {
               const isEmptyCard = !p.desc && (!p.tags || p.tags.length === 0);
-              const cardDesc = p.desc && p.desc.trim() !== "" ? p.desc : "No Description.";
 
               return (
                 <motion.div 
@@ -158,36 +168,38 @@ export default function ProjectsSection({ activeCategory = 'Websites' }) {
                       : 'border-gray-200 dark:border-white/10 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/5'
                   }`}
                 >
-                  <div className="w-full h-[140px] bg-gray-50 dark:bg-zinc-800/25 relative overflow-hidden flex items-center justify-center border-b border-gray-100 dark:border-white/5">
+                  <div className="w-full aspect-video bg-gray-50 dark:bg-zinc-800/25 relative overflow-hidden flex items-center justify-center border-b border-gray-100 dark:border-white/5">
                     <img 
                       src={p.thumbnail || PLACEHOLDER_IMG} 
                       alt={p.title} 
-                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" 
+                      className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105" 
                       onError={(e) => { e.currentTarget.src = PLACEHOLDER_IMG; }}
                     />
                   </div>
 
-                  <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                    <div className="space-y-1.5">
-                      <h4 className="font-bold text-sm text-gray-900 dark:text-white line-clamp-1">
-                        {p.title}
-                      </h4>
-                      <p className="text-gray-500 dark:text-gray-400 text-xs leading-relaxed line-clamp-2">
-                        {cardDesc}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-1">
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+                    <h4 className="font-bold text-sm text-gray-900 dark:text-white line-clamp-1">
+                      {p.title}
+                    </h4>
+                    <div className="flex flex-nowrap items-center gap-1 overflow-hidden">
                       {p.tags && p.tags.length > 0 ? (
-                        p.tags.map((tag) => (
-                          <span 
-                            key={tag} 
-                            className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 bg-blue-500/10 text-blue-500 dark:text-blue-400 rounded-md"
-                          >
-                            {tag}
-                          </span>
-                        ))
+                        <>
+                          {p.tags.slice(0, 3).map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 bg-blue-500/10 text-blue-500 dark:text-blue-400 rounded-md whitespace-nowrap truncate"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                          {p.tags.length > 3 && (
+                            <span className="text-[8px] font-black uppercase tracking-widest px-2 py-0.5 bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 rounded-md whitespace-nowrap shrink-0">
+                              {p.tags.length - 3}+
+                            </span>
+                          )}
+                        </>
                       ) : (
-                        <span className="text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 bg-gray-100 dark:bg-white/5 text-gray-400 dark:text-zinc-500 rounded-md border border-gray-200/50 dark:border-white/5">
+                        <span className="text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 bg-gray-100 dark:bg-white/5 text-gray-400 dark:text-zinc-500 rounded-md border border-gray-200/50 dark:border-white/5 whitespace-nowrap">
                           None
                         </span>
                       )}

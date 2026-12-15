@@ -336,6 +336,25 @@ export const projectsData = [
   },
   {
     id: 703,
+    title: "Cat vs Evil",
+    category: "Games",
+    thumbnail: "/images/projects/cat-vs-evil/banner.jpg",
+    desc: "A tower defense strategy game where you deploy cat defenders across themed worlds and battlefields to fend off waves of evil forces, complete with a Field Almanac and an Admin Studio map editor.",
+    tags: ["Game", "Tower Defense", "Strategy"],
+    github_link: "https://github.com/rexshimura/cat-vs-evil",
+    demo_link: "",
+    demo_type: "",
+    supporting_images: [
+      "/images/projects/cat-vs-evil/catvsevil_1.jpg",
+      "/images/projects/cat-vs-evil/catvsevil_2.jpg",
+      "/images/projects/cat-vs-evil/catvsevil_3.jpg",
+      "/images/projects/cat-vs-evil/catvsevil_4.jpg",
+      "/images/projects/cat-vs-evil/catvsevil_5.jpg",
+      "/images/projects/cat-vs-evil/catvsevil_6.jpg"
+    ]
+  },
+  {
+    id: 704,
     title: "Canvas Vector Core",
     category: "Games",
     thumbnail: "/images/projects/placeholder.png",

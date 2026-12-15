@@ -8,7 +8,8 @@ const ShapeGrid = ({
   squareSize = 50, // Slightly increased size for large 1440px displays
   hoverFillColor = 'rgba(59, 130, 246, 0.08)', // Interactive brand blue overlay tint
   shape = 'square',
-  hoverTrailAmount = 6
+  hoverTrailAmount = 6,
+  fps = 30
 }) => {
   const canvasRef = useRef(null);
   const requestRef = useRef(null);
@@ -168,35 +169,51 @@ const ShapeGrid = ({
         const offsetX = ((gridOffset.current.x % squareSize) + squareSize) % squareSize;
         const offsetY = ((gridOffset.current.y % squareSize) + squareSize) % squareSize;
 
-        const cols = Math.ceil(canvas.width / squareSize) + 3;
-        const rows = Math.ceil(canvas.height / squareSize) + 3;
-
-        for (let col = -2; col < cols; col++) {
-          for (let row = -2; row < rows; row++) {
+        // Fill only active hover/trail cells (if any)
+        if (cellOpacities.current.size > 0) {
+          ctx.fillStyle = hoverFillColor;
+          for (const [cellKey, alpha] of cellOpacities.current) {
+            const comma = cellKey.indexOf(',');
+            const col = Number(cellKey.slice(0, comma));
+            const row = Number(cellKey.slice(comma + 1));
             const sx = col * squareSize + offsetX;
             const sy = row * squareSize + offsetY;
-
-            const cellKey = `${col},${row}`;
-            const alpha = cellOpacities.current.get(cellKey);
-            if (alpha) {
-              ctx.globalAlpha = alpha;
-              ctx.fillStyle = hoverFillColor;
-              ctx.fillRect(sx, sy, squareSize, squareSize);
-              ctx.globalAlpha = 1;
-            }
-
-            ctx.strokeStyle = borderColor;
-            ctx.strokeRect(sx, sy, squareSize, squareSize);
+            ctx.globalAlpha = alpha;
+            ctx.fillRect(sx, sy, squareSize, squareSize);
           }
+          ctx.globalAlpha = 1;
         }
+
+        // Batch the entire grid into a single stroke path (1 draw call instead of ~800 strokeRect calls)
+        ctx.beginPath();
+        for (let x = offsetX - squareSize; x <= canvas.width + squareSize; x += squareSize) {
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvas.height);
+        }
+        for (let y = offsetY - squareSize; y <= canvas.height + squareSize; y += squareSize) {
+          ctx.moveTo(0, y);
+          ctx.lineTo(canvas.width, y);
+        }
+        ctx.strokeStyle = borderColor;
+        ctx.stroke();
       }
 
       // REMOVED THE STATIC DARK RADIAL GRADIENT OVERLAY
       // This allows Tailwind background classes inside App.jsx to handle dark/light transitions smoothly.
     };
 
-    const updateAnimation = () => {
-      const effectiveSpeed = Math.max(speed, 0.1);
+    const frameInterval = fps >= 60 ? 0 : 1000 / Math.max(fps, 15);
+    let lastFrameTime = 0;
+
+    const updateAnimation = (now) => {
+      requestRef.current = requestAnimationFrame(updateAnimation);
+      if (document.hidden) return;
+      if (frameInterval && lastFrameTime && now - lastFrameTime < frameInterval) return;
+
+      const dtScale = lastFrameTime ? Math.min((now - lastFrameTime) / (1000 / 60), 3) : 1;
+      lastFrameTime = now;
+
+      const effectiveSpeed = Math.max(speed, 0.1) * dtScale;
       const wrapX = isHex ? hexHoriz * 2 : squareSize;
       const wrapY = isHex ? hexVert : isTri ? squareSize * 2 : squareSize;
 
@@ -223,7 +240,6 @@ const ShapeGrid = ({
 
       updateCellOpacities();
       drawGrid();
-      requestRef.current = requestAnimationFrame(updateAnimation);
     };
 
     const updateCellOpacities = () => {
@@ -356,7 +372,7 @@ const ShapeGrid = ({
       canvas.removeEventListener('mousemove', handleMouseMove);
       canvas.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [direction, speed, borderColor, hoverFillColor, squareSize, shape, hoverTrailAmount]);
+  }, [direction, speed, borderColor, hoverFillColor, squareSize, shape, hoverTrailAmount, fps]);
 
   return <canvas ref={canvasRef} className="shapegrid-canvas"></canvas>;
 };

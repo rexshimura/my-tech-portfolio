@@ -50,7 +50,7 @@ export default function CertificatesSection() {
       </div>
 
       {/* 3-Column Display Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="rigid-cells-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {certificatesData.map((cert, idx) => (
           <motion.div
             key={cert.id}

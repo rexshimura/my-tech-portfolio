@@ -158,7 +158,7 @@ export default function Inquire() {
   };
 
   return (
-    <section className="relative overflow-hidden rounded-[40px] border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-zinc-950/50 backdrop-blur-xl p-8 md:p-14 shadow-xl transition-all duration-300 animate-in fade-in slide-in-from-bottom-4">
+    <section className="rigid-panel relative overflow-hidden rounded-[40px] border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-zinc-950/50 backdrop-blur-xl p-8 md:p-14 shadow-xl transition-all duration-300 animate-in fade-in slide-in-from-bottom-4">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
         {/* LEFT COLUMN */}
