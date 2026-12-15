@@ -23,6 +23,33 @@ import {
 import TribalPattern from '../components/TribalPattern';
 import TextType from '../components/TextType';
 
+const CORE_PILLARS = [
+  {
+    title: 'UI/UX & Frontend',
+    desc: 'Clean screens & design systems',
+    Icon: Sparkles,
+    delay: '0s'
+  },
+  {
+    title: 'AI & Systems',
+    desc: 'Smart workflows & integrations',
+    Icon: Cpu,
+    delay: '-4.5s'
+  },
+  {
+    title: 'Full-Stack Builds',
+    desc: 'End-to-end web & desktop apps',
+    Icon: Layers,
+    delay: '-9s'
+  },
+  {
+    title: 'Automation',
+    desc: 'Architectures built to scale',
+    Icon: Workflow,
+    delay: '-13.5s'
+  }
+];
+
 export default function HeroSection({ onOpenCurious }) {
   const navigate = useNavigate();
 
@@ -287,43 +314,86 @@ export default function HeroSection({ onOpenCurious }) {
     </div>
   );
 
-  const renderCTAs = (centered) => (
-    <div
-      className={`flex flex-col sm:flex-row flex-wrap items-center gap-3.5 pt-2 ${
-        centered ? 'justify-center' : 'justify-center lg:justify-start'
-      }`}
-    >
+  const renderBio = (className = 'text-xs sm:text-sm') => (
+    <p className={`${className} text-gray-600 dark:text-gray-300 font-medium leading-relaxed`}>
+      CTU student crafting{' '}
+      <span className="text-gray-900 dark:text-white font-bold">UI/UX prototypes</span>, clean{' '}
+      <span className="text-gray-900 dark:text-white font-bold">frontend interfaces</span>, and{' '}
+      <span className="text-gray-900 dark:text-white font-bold">AI-powered systems</span> — built to run smoothly and scale.
+    </p>
+  );
+
+  const renderCTAs = (wrapperClassName = '') => (
+    <div className={`flex flex-wrap items-center gap-2 sm:gap-2.5 ${wrapperClassName}`}>
       <button
         onClick={() => navigate('/inquire')}
-        className="cursor-target w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 active:scale-95 group"
+        className="cursor-target px-4 sm:px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-[10px] sm:text-[11px] uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20 active:scale-95 group"
       >
-        <FileText size={15} />
+        <FileText size={13} />
         Request a Proposal
         <ArrowUpRight
-          size={14}
-          className="opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+          size={12}
+          className="opacity-65 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
         />
       </button>
 
       <button
         onClick={handleCheckMyWork}
-        className="cursor-target w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/90 dark:bg-zinc-900/85 backdrop-blur-md border border-gray-300 dark:border-white/20 text-gray-900 dark:text-gray-100 font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-sm hover:shadow-md hover:bg-white dark:hover:bg-zinc-800/90 hover:border-gray-400 dark:hover:border-white/30 active:scale-95 group"
+        className="cursor-target px-4 sm:px-5 py-2.5 rounded-xl bg-white/90 dark:bg-zinc-900/85 backdrop-blur-md border border-gray-300 dark:border-white/20 text-gray-900 dark:text-gray-100 font-bold text-[10px] sm:text-[11px] uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md hover:bg-white dark:hover:bg-zinc-800/90 hover:border-gray-400 dark:hover:border-white/30 active:scale-95 group"
       >
-        <FolderCode size={16} />
+        <FolderCode size={14} />
         Check My Work
         <ArrowUpRight
-          size={14}
-          className="opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+          size={12}
+          className="opacity-65 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
         />
       </button>
 
       <a
         href="mailto:rexshimura.tech.jp@gmail.com"
-        className="cursor-target w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/90 dark:bg-zinc-900/85 backdrop-blur-md border border-gray-300 dark:border-white/20 text-gray-900 dark:text-gray-100 font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-sm hover:shadow-md hover:bg-white dark:hover:bg-zinc-800/90 hover:border-gray-400 dark:hover:border-white/30 active:scale-95"
+        className="cursor-target px-4 sm:px-5 py-2.5 rounded-xl bg-white/90 dark:bg-zinc-900/85 backdrop-blur-md border border-gray-300 dark:border-white/20 text-gray-900 dark:text-gray-100 font-bold text-[10px] sm:text-[11px] uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md hover:bg-white dark:hover:bg-zinc-800/90 hover:border-gray-400 dark:hover:border-white/30 active:scale-95"
       >
-        <Send size={14} />
+        <Send size={12} />
         Say Hi
       </a>
+    </div>
+  );
+
+  const renderCoreFocusAnchor = () => (
+    <div className="w-full lg:w-64 xl:w-72 shrink-0 rounded-2xl border border-gray-200/80 dark:border-white/10 bg-white/75 dark:bg-zinc-900/65 backdrop-blur-md p-3.5 sm:p-4 shadow-sm">
+      <div className="flex items-center justify-between mb-2.5 px-1">
+        <span className="text-[10px] font-black uppercase tracking-[0.18em] text-gray-400 dark:text-gray-500">
+          Core Focus
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-blue-600 dark:text-blue-400">
+          <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+          Open for Work
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 lg:grid-cols-1 gap-2">
+        {CORE_PILLARS.map((card) => {
+          const CardIcon = card.Icon;
+          return (
+            <div
+              key={card.title}
+              className="flex items-start gap-2.5 p-2.5 rounded-xl border border-gray-200/70 dark:border-white/10 bg-gray-50/70 dark:bg-white/[0.02] text-left"
+            >
+              <div className="w-6 h-6 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                <CardIcon size={13} />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-[11px] font-extrabold text-gray-900 dark:text-white leading-tight truncate">
+                  {card.title}
+                </h3>
+                <p className="text-[10px] text-gray-500 dark:text-gray-400 leading-snug mt-0.5 line-clamp-1">
+                  {card.desc}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 
@@ -331,10 +401,10 @@ export default function HeroSection({ onOpenCurious }) {
     <motion.section
       layout
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-      className={`rigid-panel rigid-hero-panel relative overflow-hidden rounded-[40px] border border-gray-200 dark:border-white/10 bg-white dark:bg-zinc-950/40 shadow-xl transition-colors duration-300 ${
+      className={`rigid-panel rigid-hero-panel relative overflow-hidden rounded-[36px] border border-gray-200 dark:border-white/10 bg-white dark:bg-zinc-950/40 shadow-xl transition-colors duration-300 ${
         isCentered
-          ? 'px-6 pt-6 sm:px-8 sm:pt-8 md:px-14 md:pt-14 pb-0'
-          : 'p-6 sm:p-8 md:p-14'
+          ? 'px-6 pt-6 sm:px-8 sm:pt-8 lg:px-10 lg:pt-10 pb-0'
+          : 'p-6 sm:p-8 lg:p-10'
       }`}
     >
       {/* Upper-Right Hero Layout Switcher */}
@@ -384,27 +454,27 @@ export default function HeroSection({ onOpenCurious }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex flex-col lg:flex-row items-center lg:items-start xl:items-center gap-10 xl:gap-14"
+            className="relative z-10 flex flex-col lg:flex-row items-center lg:items-center gap-7 lg:gap-8 xl:gap-10"
           >
-            {renderProfileAvatar('w-36 h-36 md:w-44 md:h-44 lg:w-52 lg:h-52')}
+            {renderProfileAvatar('w-32 h-32 md:w-40 md:h-40 lg:w-44 lg:h-44')}
 
-            <div className="text-center lg:text-left space-y-5 flex-1 w-full max-w-2xl">
+            <div className="text-center lg:text-left space-y-4 flex-1 min-w-0">
               {renderSocialPill(false)}
 
               {/* NAME & ANIMATED TITLE */}
               <div className="space-y-1">
                 <div className="flex items-center justify-center lg:justify-start gap-2 sm:gap-3">
-                  <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">
                     <span>John Paul P. Mahilom</span>
                     <BadgeCheck
-                      className="inline-block ml-1.5 sm:ml-2.5 -mt-1 w-5 h-5 sm:w-7 sm:h-7 text-blue-500 fill-blue-500/10 align-middle"
+                      className="inline-block ml-1.5 sm:ml-2 -mt-1 w-5 h-5 sm:w-6 sm:h-6 text-blue-500 fill-blue-500/10 align-middle"
                       strokeWidth={2.5}
                     />
                   </h1>
                 </div>
 
-                <div className="flex items-center justify-center lg:justify-start gap-2 min-h-8 sm:h-10 w-full">
-                  <Code2 size={18} className="text-blue-500 shrink-0" />
+                <div className="flex items-center justify-center lg:justify-start gap-2 min-h-7 sm:h-8 w-full">
+                  <Code2 size={16} className="text-blue-500 shrink-0" />
                   <TextType
                     text={[
                       'Full Stack Dev & UI/UX',
@@ -414,23 +484,20 @@ export default function HeroSection({ onOpenCurious }) {
                     typingSpeed={65}
                     deletingSpeed={35}
                     pauseDuration={1200}
-                    className="text-sm sm:text-xl font-bold text-blue-500 dark:text-blue-400 tracking-tight"
+                    className="text-sm sm:text-lg font-bold text-blue-500 dark:text-blue-400 tracking-tight"
                     cursorClassName="text-blue-500 dark:text-blue-400"
                   />
                 </div>
               </div>
 
               {/* INTRO */}
-              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 font-medium leading-relaxed">
-                Hello! I&apos;m a simple CTU student who literally codes for food. I mostly spend my time messing around with{' '}
-                <span className="text-gray-900 dark:text-white font-bold">UI/UX prototyping</span>, building clean{' '}
-                <span className="text-gray-900 dark:text-white font-bold">frontend interfaces</span>, and mapping out{' '}
-                <span className="text-gray-900 dark:text-white font-bold">system architectures and flows</span> — constantly exploring AI tools and desktop automation along the way.
-              </p>
+              {renderBio('text-xs sm:text-sm max-w-xl mx-auto lg:mx-0')}
 
               {renderLocationBadge(false)}
-              {renderCTAs(false)}
+              {renderCTAs('justify-center lg:justify-start pt-1')}
             </div>
+
+            {renderCoreFocusAnchor()}
           </motion.div>
         ) : (
           /* ===============================================================
@@ -450,39 +517,7 @@ export default function HeroSection({ onOpenCurious }) {
                 {renderSocialPill(false)}
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 lg:mr-14">
-                <button
-                  onClick={() => navigate('/inquire')}
-                  className="cursor-target px-4 sm:px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-[10px] sm:text-[11px] uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20 active:scale-95 group"
-                >
-                  <FileText size={13} />
-                  Request a Proposal
-                  <ArrowUpRight
-                    size={12}
-                    className="opacity-65 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                  />
-                </button>
-
-                <button
-                  onClick={handleCheckMyWork}
-                  className="cursor-target px-4 sm:px-5 py-2.5 rounded-xl bg-white/90 dark:bg-zinc-900/85 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-gray-100 font-bold text-[10px] sm:text-[11px] uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 shadow-sm hover:bg-white dark:hover:bg-zinc-800/90 hover:border-gray-400 dark:hover:border-white/30 active:scale-95 group"
-                >
-                  <FolderCode size={14} />
-                  Check My Work
-                  <ArrowUpRight
-                    size={12}
-                    className="opacity-65 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                  />
-                </button>
-
-                <a
-                  href="mailto:rexshimura.tech.jp@gmail.com"
-                  className="cursor-target px-4 sm:px-5 py-2.5 rounded-xl bg-white/90 dark:bg-zinc-900/85 border border-gray-300 dark:border-white/20 text-gray-900 dark:text-gray-100 font-bold text-[10px] sm:text-[11px] uppercase tracking-widest transition-all flex items-center justify-center gap-1.5 shadow-sm hover:bg-white dark:hover:bg-zinc-800/90 hover:border-gray-400 dark:hover:border-white/30 active:scale-95"
-                >
-                  <Send size={12} />
-                  Say Hi
-                </a>
-              </div>
+              {renderCTAs('justify-center lg:mr-14')}
             </div>
 
             {/* Mobile/Tablet Stacked Name & Bio (visible below lg) */}
@@ -511,43 +546,13 @@ export default function HeroSection({ onOpenCurious }) {
                   />
                 </div>
               </div>
-              <p className="text-[11px] sm:text-xs text-gray-600 dark:text-gray-300 font-medium leading-relaxed">
-                CTU student crafting{' '}
-                <span className="text-gray-900 dark:text-white font-bold">UI/UX prototypes</span>, clean{' '}
-                <span className="text-gray-900 dark:text-white font-bold">frontend interfaces</span>, and{' '}
-                <span className="text-gray-900 dark:text-white font-bold">AI-powered systems</span> — built to run smoothly and scale.
-              </p>
+              {renderBio('text-[11px] sm:text-xs')}
             </div>
 
             {/* Middle Centerpiece Frameless PNG Portrait anchored flush to bottom + 3D Orbiting Cards */}
             <div className="hero-orbit-stage relative w-full mx-auto mt-4 sm:mt-6 flex items-end justify-center min-h-[300px] sm:min-h-[400px] md:min-h-[470px]">
               {/* 4 Orbiting Glass Cards spinning in 3D around the portrait */}
-              {[
-                {
-                  title: 'UI/UX & Frontend',
-                  desc: 'Clean screens & design systems',
-                  Icon: Sparkles,
-                  delay: '0s'
-                },
-                {
-                  title: 'AI & Systems',
-                  desc: 'Smart workflows & integrations',
-                  Icon: Cpu,
-                  delay: '-4.5s'
-                },
-                {
-                  title: 'Full-Stack Builds',
-                  desc: 'End-to-end web & desktop apps',
-                  Icon: Layers,
-                  delay: '-9s'
-                },
-                {
-                  title: 'Automation',
-                  desc: 'Architectures built to scale',
-                  Icon: Workflow,
-                  delay: '-13.5s'
-                }
-              ].map((card) => {
+              {CORE_PILLARS.map((card) => {
                 const CardIcon = card.Icon;
                 return (
                   <div
@@ -663,12 +668,7 @@ export default function HeroSection({ onOpenCurious }) {
 
               {/* Bottom-Right Editorial Bio (Desktop) */}
               <div className="hidden lg:block absolute bottom-6 right-0 z-20 max-w-[270px] text-right">
-                <p className="text-[11px] xl:text-xs text-gray-600 dark:text-gray-300 font-medium leading-relaxed">
-                  CTU student crafting{' '}
-                  <span className="text-gray-900 dark:text-white font-bold">UI/UX prototypes</span>, clean{' '}
-                  <span className="text-gray-900 dark:text-white font-bold">frontend interfaces</span>, and{' '}
-                  <span className="text-gray-900 dark:text-white font-bold">AI-powered systems</span> — built to run smoothly and scale.
-                </p>
+                {renderBio('text-[11px] xl:text-xs')}
               </div>
             </div>
           </motion.div>

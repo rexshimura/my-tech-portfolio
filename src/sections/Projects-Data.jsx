@@ -355,6 +355,25 @@ export const projectsData = [
   },
   {
     id: 704,
+    title: "Ball Battle Simulator",
+    category: "Games",
+    thumbnail: "/images/projects/ball-battle-sim/banner.jpg",
+    desc: "A tactical physics-based sandbox battle simulator where you deploy balls with unique weapons, shields, and abilities onto Blue vs. Red zones, aim their launch trajectories, and watch real-time arena combat unfold.",
+    tags: ["Game", "Simulator", "Physics", "Sandbox"],
+    github_link: "https://github.com/rexshimura/ball-battle-simulator",
+    demo_link: "https://ball-battle-simulator.vercel.app/",
+    demo_type: "demo",
+    supporting_images: [
+      "/images/projects/ball-battle-sim/bbs_1.png",
+      "/images/projects/ball-battle-sim/bbs_2.jpg",
+      "/images/projects/ball-battle-sim/bbs_3.jpg",
+      "/images/projects/ball-battle-sim/bbs_4.jpg",
+      "/images/projects/ball-battle-sim/bbs_5.png",
+      "/images/projects/ball-battle-sim/bbs_6.jpg"
+    ]
+  },
+  {
+    id: 705,
     title: "Canvas Vector Core",
     category: "Games",
     thumbnail: "/images/projects/placeholder.png",
